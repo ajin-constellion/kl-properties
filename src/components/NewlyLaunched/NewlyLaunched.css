@@ -1,0 +1,350 @@
+.nl__band {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  gap: 26px;
+  padding: 32px 0 30px 32px;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at 94% 4%, rgba(60, 156, 252, 0.2), transparent 42%), var(--blue-tint);
+  overflow: hidden;
+}
+
+/* ---------- Aside ---------- */
+.nl__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 4px;
+}
+
+.nl__title {
+  margin-top: 10px;
+  font-size: clamp(23px, 2.3vw, 28px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--navy-900);
+}
+
+.nl__sub {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.nl__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.nl__benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy-700);
+}
+
+.nl__benefits svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--blue);
+}
+
+.nl__aside-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.nl__arrows {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Carousel ---------- */
+.nl__carousel {
+  min-width: 0;
+}
+
+.nl__track {
+  gap: 16px;
+  padding: 6px 26px 14px 4px;
+}
+
+.nl-card {
+  position: relative;
+  flex: 0 0 268px;
+  width: 268px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: 0 6px 18px rgba(9, 30, 66, 0.08);
+  scroll-snap-align: start;
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+}
+
+.nl-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px rgba(9, 30, 66, 0.16);
+}
+
+.nl-card__head {
+  position: relative;
+  height: 122px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: radial-gradient(circle at 50% 120%, rgba(60, 156, 252, 0.28), transparent 62%),
+    linear-gradient(180deg, #e9f4fe 0%, #f7fbff 100%);
+}
+
+.nl-card__ribbon {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px 5px 12px;
+  border-radius: 0 7px 7px 0;
+  background: var(--yellow);
+  color: var(--navy-900);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  box-shadow: 0 5px 12px rgba(4, 21, 51, 0.16);
+  overflow: hidden;
+}
+
+.nl-card__ribbon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
+  transform: translateX(-120%) skewX(-20deg);
+  animation: ribbonSweep 3.6s ease-in-out infinite;
+}
+
+.nl-card__rera-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px 4px 6px;
+  border-radius: 8px 8px 8px 2px;
+  background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue) 70%);
+  color: var(--white);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  box-shadow: 0 5px 12px rgba(0, 120, 219, 0.3);
+}
+
+.nl-card__photo {
+  position: absolute;
+  left: 50%;
+  bottom: -36px;
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--white);
+  background: var(--blue-tint);
+  box-shadow: 0 10px 22px rgba(4, 21, 51, 0.18);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.nl-card:hover .nl-card__photo .smart-img__el {
+  transform: scale(1.08);
+}
+
+.nl-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 46px 16px 16px;
+  text-align: left;
+}
+
+.nl-card__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy-900);
+}
+
+.nl-card__dev {
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-400);
+}
+
+.nl-card__loc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--slate-600);
+}
+
+.nl-card__loc svg {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+
+.nl-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.nl-card__config {
+  background: var(--blue-tint);
+  color: var(--blue-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+}
+
+.nl-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 11px;
+}
+
+.nl-card__price-row strong {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--navy-900);
+}
+
+.nl-card__price-row span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--slate-400);
+}
+
+.nl-card__rera {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+.nl-card__rera svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.nl-card__possession {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+.nl-card__possession svg {
+  color: var(--slate-400);
+}
+
+.nl-card__zero {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  margin-top: 11px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nl-card__cta {
+  margin-top: 14px;
+  height: 38px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .nl__band {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px 0 24px 26px;
+  }
+
+  .nl__aside {
+    padding-right: 26px;
+  }
+
+  .nl__benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
+  }
+
+  .nl__arrows {
+    display: inline-flex;
+  }
+
+  .nl__track {
+    padding-right: 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nl__band {
+    padding: 22px 0 20px 18px;
+    border-radius: 20px;
+  }
+
+  .nl__aside {
+    padding-right: 18px;
+  }
+
+  .nl__benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .nl__aside-foot .btn {
+    flex: 1;
+  }
+
+  .nl__track {
+    padding-right: 18px;
+  }
+
+  .nl-card {
+    flex-basis: 252px;
+    width: 252px;
+  }
+}

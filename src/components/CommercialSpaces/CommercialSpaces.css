@@ -1,0 +1,250 @@
+.comm__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.comm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 450px;
+  padding: 28px 30px 26px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.comm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.comm-card--cool {
+  background: linear-gradient(180deg, #e1e4e9 0%, #edf1f6 48%, #ffffff 100%);
+  border: 1px solid #d3dae5;
+}
+
+.comm-card--warm {
+  background: linear-gradient(180deg, #efe5db 0%, #f7f0e8 48%, #ffffff 100%);
+  border: 1px solid #e6d7c6;
+}
+
+.comm-card__top {
+  position: relative;
+  z-index: 2;
+  max-width: 268px;
+}
+
+.comm-card__eyebrow {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.comm-card--cool .comm-card__eyebrow {
+  background: rgba(0, 120, 219, 0.13);
+  color: var(--blue-dark);
+}
+
+.comm-card--warm .comm-card__eyebrow {
+  background: rgba(180, 83, 9, 0.13);
+  color: #9a4a08;
+}
+
+.comm-card__title {
+  margin-top: 10px;
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--navy-900);
+}
+
+.comm-card__text {
+  margin-top: 9px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.comm-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.comm-card__chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(9, 30, 66, 0.08);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy-700);
+  white-space: nowrap;
+}
+
+.comm-card__art {
+  position: absolute;
+  top: 30px;
+  right: -4px;
+  z-index: 1;
+  width: 186px;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.comm-card:hover .comm-card__art {
+  transform: translateY(-5px) rotate(-1.5deg);
+}
+
+.comm-card__art svg {
+  width: 100%;
+  height: auto;
+}
+
+.comm-card__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.comm-card__stats {
+  display: flex;
+  gap: 26px;
+}
+
+.comm-card__stats strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--navy-900);
+}
+
+.comm-card--cool .comm-card__stats strong {
+  color: var(--blue-dark);
+}
+
+.comm-card--warm .comm-card__stats strong {
+  color: #9a4a08;
+}
+
+.comm-card__stats span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+
+.comm-card__cta {
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: 13px;
+}
+
+.comm-card__cta:hover {
+  background: var(--blue-dark);
+  box-shadow: var(--shadow-blue);
+}
+
+.comm-card--warm .comm-card__cta:hover {
+  background: #9a4a08;
+  box-shadow: 0 8px 20px rgba(154, 74, 8, 0.3);
+}
+
+@media (max-width: 1080px) {
+  .comm-card {
+    padding: 24px 22px 22px;
+  }
+
+  .comm-card__top {
+    max-width: 232px;
+  }
+
+  .comm-card__art {
+    top: 34px;
+    right: -8px;
+    width: 146px;
+  }
+
+  .comm-card__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 860px) {
+  .comm__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comm-card {
+    min-height: 420px;
+    padding: 26px 26px 24px;
+  }
+
+  .comm-card__top {
+    max-width: 300px;
+  }
+
+  .comm-card__art {
+    top: 28px;
+    right: 8px;
+    width: 186px;
+  }
+
+  .comm-card__foot {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .comm-card {
+    min-height: 0;
+    padding: 22px 20px 20px;
+  }
+
+  .comm-card__top {
+    max-width: 100%;
+  }
+
+  .comm-card__art {
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: flex-end;
+    width: 170px;
+    margin: 10px 0 -4px;
+  }
+
+  .comm-card__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .comm-card__cta {
+    width: 100%;
+  }
+}
